@@ -9,8 +9,7 @@ Written 2026-12-18. Records what we did, why, what the numbers support, and what
 | 2 | 192^3 | 2 | 12-15k | 0.002 poly decay to 0 | stage-1 weights (EMA + model) | learn long-range continuity: which pieces belong to the same sheet |
 | 3 (second model) | 224^3 | 2 | 12k | 0.002 poly decay to 0 | its own stage-1 weights | same idea, more context, different from model 1 for the ensemble |
 
-The idea comes from the public 1st-place write-up (128 then 192/256), as summarised in `code_v2/README.md`; we did not
-invent it. What we added is measuring it with the official metric.
+The idea comes from the public 1st-place write-up (128 then 192/256), as summarised in `code_v2/README.md`.
 
 ## Why larger patches should help this metric
 Two thirds of the score is about *instances and topology* (TopoScore 0.30, VOI 0.35), not voxel accuracy.
@@ -68,30 +67,3 @@ How to read this:
 - It is **not** mainly fewer merges (merge error barely moved), so "larger context separates fused sheets" is *not*
   what the numbers show. The better-supported reading is "fewer wrong component and cycle counts".
 
-## What we do NOT know (honest limits)
-- **No controlled comparison.** The 192 stage had 12k *more* iterations and a learning-rate restart. We never continued the
-  128 model for another 12k iterations with the same restart, so some of the +0.015 may be just more training.
-  Cheap test if we want certainty: fine-tune the 128 model for 12k iterations at 128 with LR 0.002 and score it.
-- **No data for 224 yet.** It is a bet that the trend continues (the 1st-place write-up used up to 256). It may saturate
-  or even hurt: only 8 windows per volume, a 5.4x costlier step, and batch 2 means noisier gradients.
-- **Ensembling and larger patches are mixed in the second model** (different seed, 60k instead of 50k iterations, 224 instead
-  of 192), so a gain from the ensemble cannot be attributed to any single change.
-
-## How the second model will be judged
-It trains on all 786 volumes, so it cannot be validated fairly. Plan:
-1. Submit the ensemble (model 1 r192 + model 2 r224, equal weights) and compare the leaderboard against model 1 alone (~0.55).
-2. If we want a fair local number first, train the same chain on the `s26002` split (about 6 h) and score it with the
-   official metric on the 40 held-out volumes. This is the only way to measure 224 vs 192.
-
-## Timeline of what has run
-| Date | Run | Result |
-|---|---|---|
-| 2026-12-13/14 | r128 (60k) then r192 (12k), 410 training volumes | LB 0.52; rescored 0.533 / 0.548 (official metric, scroll 34117) |
-| 2026-12-17 | A/B on 704 volumes (new vs old loss recipe), 128^3 only | new 0.465 vs old 0.454 (scroll 26002) |
-| 2026-12-17 | FINAL: 786 volumes, 128^3 50k then 192^3 15k | LB ~0.55 |
-| 2026-12-18 | FINAL2: 786 volumes, seed 1, 128^3 60k then 224^3 12k | training (ETA ~00:30 UTC 12-19) |
-
-## Update 2026-12-19: controlled test result (E2)
-Same stage-1 weights (scroll-26002 split, 704 volumes), 12k fine-tune iterations each, official metric on 40 held-out volumes, flip4, thr 0.35, min 20000:
-128³ control 0.4742, 192³ 0.4805, 224³ 0.4891 (thr 0.4: 0.4900). Paired: 224 vs 128 +0.0149 (SE 0.0041), 224 vs 192 +0.0087 (SE 0.0028), 192 vs 128 +0.0063 (SE 0.0036).
-This resolves the earlier confound: extra iterations alone give no gain (control), so the gain is from patch size. 224³ is supported; 192³ over 128³ is weaker than the earlier untuned figure suggested. Caveat: one seed, one held-out scroll. Final model: `final2_all_r224.pt`. See `../final_strategy/`.
