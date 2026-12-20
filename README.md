@@ -52,6 +52,33 @@ put this repo's `code_v2` there or edit the paths at the top of each script.
 The official metric is built from the competition's `topological-metrics-kaggle` resources
 (Kaggle dataset `sohier/vesuvius-metric-resources`), not included here.
 
+## References and acknowledgements
+
+This work builds on public ideas, papers and code. What we took from each:
+
+**Competition and evaluation**
+- [Vesuvius Challenge – Surface Detection](https://www.kaggle.com/competitions/vesuvius-challenge-surface-detection) (Kaggle) and the [Vesuvius Challenge](https://scrollprize.org/): data, task and metric definition.
+- Kaggle notebook *vesuvius-2025-metric-demo* and dataset `sohier/vesuvius-metric-resources` (`topological-metrics-kaggle`): the official TopoScore + SurfaceDice + VOI scorer used for all our local validation.
+- Betti-Matching-3D (bundled with the scorer) / [CubicalRipser](https://github.com/shizuo-kaji/CubicalRipser_3dim): topology part of the scorer; Stucki et al., *Topologically faithful image segmentation via induced matching of persistence barcodes*, ICML 2023.
+
+**Public Kaggle notebooks (starting points)**
+- *Vesuvius Challenge – Surface Detection with nnUNet* (`surface-nnunet-training-inference-with-2xt4`): nnU-Net v2 with the ignore label for the unlabelled voxels.
+- *Vesuvius Challenge – Surface Detection Baseline* (`surface-train-inference-3d-segm-gpu-augment`): MONAI pipeline with GPU augmentations and a `.npy` cache, the origin of our first baseline (LB ≈0.52).
+
+**Architecture and training recipe**
+- Isensee et al., *nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation*, Nature Methods 2021 ([code](https://github.com/MIC-DKFZ/nnUNet), [ignore label](https://github.com/MIC-DKFZ/nnUNet/blob/master/documentation/ignore_label.md)): SGD Nesterov 0.99 + poly LR schedule, deep supervision, sliding-window inference with Gaussian blending, mirror TTA, partial-label loss.
+- Isensee et al., *nnU-Net Revisited: A Call for Rigorous Validation in 3D Medical Image Segmentation*, MICCAI 2024: the residual-encoder (ResEnc) U-Net that `code_v2/network.py` re-implements.
+- Lee et al., *Deeply-Supervised Nets*, AISTATS 2015: deep supervision.
+- Sutskever et al., *On the importance of initialization and momentum in deep learning*, ICML 2013: Nesterov momentum.
+- Polyak & Juditsky, *Acceleration of stochastic approximation by averaging*, 1992: weight averaging behind the EMA model.
+
+**Losses for thin structures**
+- Shit et al., *clDice – a novel topology-preserving loss function for tubular structure segmentation*, CVPR 2021: soft skeleton.
+- Kirchhoff et al., *Skeleton Recall Loss for connectivity conserving and resource efficient segmentation of thin tubular structures*, ECCV 2024: skeleton-recall term in `code_v2/losses.py`.
+
+**Other**
+- [MONAI](https://monai.io/) and Myronenko, *3D MRI brain tumor segmentation using autoencoder regularization* (SegResNet), 2018: used in the MONAI baseline and comparison run.
+
 ## Weights
 
 Checkpoints (~430 MB each) are too large for git and are not in this repo. The submitted one is
