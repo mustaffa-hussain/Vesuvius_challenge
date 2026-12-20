@@ -1,0 +1,11 @@
+{
+  "thr": 0.35,
+  "hyst_high": null,
+  "min_size": 20000,
+  "separate": false,
+  "sep_high": 0.55,
+  "sep_seed_min": 500,
+  "hole_area": 0,
+  "closing": 0,
+  "fill_holes": false
+}

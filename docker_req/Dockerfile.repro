@@ -1,0 +1,17 @@
+# Reproducible image for the Vesuvius surface-detection work (2026-12).
+# Same base as Dockerfile, but every Python package pinned to the versions the runs used
+# (requirements-lock-base.txt = pip freeze of the training container; torch comes from the base image).
+FROM pytorch/pytorch:2.6.0-cuda12.6-cudnn9-devel
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        git build-essential cmake \
+        poppler-utils libreoffice-impress fonts-crosextra-carlito fonts-crosextra-caladea \
+    && rm -rf /var/lib/apt/lists/*
+# (poppler/libreoffice/fonts are only needed to render the slide deck; drop them for a lean training image)
+
+WORKDIR /workspace
+COPY requirements-lock-base-notorch.txt .
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip list --format=freeze | grep -E "^(torch|torchvision|torchaudio)==" > /tmp/constraints.txt && \
+    pip install --no-cache-dir -c /tmp/constraints.txt -r requirements-lock-base-notorch.txt

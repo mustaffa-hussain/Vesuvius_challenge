@@ -1,0 +1,14 @@
+pytorch-lightning
+pillow
+monai
+nibabel
+tifffile
+imagecodecs
+kagglehub
+numpy<2.0
+pandas
+matplotlib
+seaborn
+tqdm
+ipykernel
+ipywidgets
