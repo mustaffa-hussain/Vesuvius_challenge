@@ -16,6 +16,7 @@ Metric: 0.30·TopoScore + 0.35·SurfaceDice@2 + 0.35·VOI (label 2 ignored).
 | Inference | sliding window 224³, 50 % overlap, Gaussian blending, flip4 TTA, per-volume z-score |
 | Post-processing | threshold 0.35, remove components < 20 000 voxels ([submission/best_pp.json](submission/best_pp.json)) |
 | Score | Kaggle LB ≈ 0.55 (a 192³ fine-tune of the same recipe scores about the same); 0.489 on our held-out scroll-26002 split |
+| Kaggle notebook | [Submission notebook (LB ≈ 0.55)](https://www.kaggle.com/code/mustaffahussain/notebookb9e57b17b8); source in [code_v2/vesuvius_submission.ipynb](code_v2/vesuvius_submission.ipynb) |
 
 ## Layout
 
