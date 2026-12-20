@@ -63,7 +63,7 @@ This work builds on public ideas, papers and code. What we took from each:
 
 **Public Kaggle notebooks (starting points)**
 - [*Vesuvius Challenge – Surface Detection with nnUNet*](https://www.kaggle.com/code/jirkaborovec/surface-nnunet-training-inference-with-2xt4) by Jirka Borovec (`surface-nnunet-training-inference-with-2xt4`): nnU-Net v2 with the ignore label for the unlabelled voxels.
-- *Vesuvius Challenge – Surface Detection Baseline* (`surface-train-inference-3d-segm-gpu-augment`): MONAI pipeline with GPU augmentations and a `.npy` cache, the origin of our first baseline (LB ≈0.52).
+- [*Vesuvius Challenge – Surface Detection Baseline*](https://www.kaggle.com/code/jirkaborovec/surface-train-inference-3d-segm-gpu-augment) by Jirka Borovec (`surface-train-inference-3d-segm-gpu-augment`): MONAI pipeline with GPU augmentations and a `.npy` cache, the origin of our first baseline (LB ≈0.52).
 
 **Architecture and training recipe**
 - Isensee et al., *nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation*, Nature Methods 2021 ([code](https://github.com/MIC-DKFZ/nnUNet), [ignore label](https://github.com/MIC-DKFZ/nnUNet/blob/master/documentation/ignore_label.md)): SGD Nesterov 0.99 + poly LR schedule, deep supervision, sliding-window inference with Gaussian blending, mirror TTA, partial-label loss.
