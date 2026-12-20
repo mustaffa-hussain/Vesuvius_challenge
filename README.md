@@ -3,6 +3,11 @@
 Code, settings and write-ups for our Kaggle submission: 3D segmentation of papyrus sheet surfaces in scroll CT.
 Metric: 0.30·TopoScore + 0.35·SurfaceDice@2 + 0.35·VOI (label 2 ignored).
 
+## Presentation
+
+**[Slide deck (Google Slides)](https://docs.google.com/presentation/d/1t6841fXiEgnTjuYnBSRBFcjDUSvXna0eO4WO3n9h654/edit?usp=sharing)**: data, workflow, architecture, experiments and future work.
+An offline copy is in [docs/deck/vesuvius_224_submission.pptx](docs/deck/vesuvius_224_submission.pptx).
+
 ## Submitted model
 
 | | |
@@ -34,7 +39,7 @@ docs/
   progressive_patch_size/  why 128 → 192 → 224
   postprocessing_thinning/ thinning experiment (did not help) with examples
   eda/                  data deep-dive notebook, per-volume stats, train/val membership
-  deck/                 presentation (vesuvius_224_submission.pptx) and its builder
+  deck/                 presentation (vesuvius_224_submission.pptx, also on Google Slides) and its builder
 docker_req/         Dockerfile, pinned package versions, setup script, REPRODUCE.md
 ```
 
