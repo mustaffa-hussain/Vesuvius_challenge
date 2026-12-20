@@ -62,7 +62,7 @@ This work builds on public ideas, papers and code. What we took from each:
 - Betti-Matching-3D (bundled with the scorer) / [CubicalRipser](https://github.com/shizuo-kaji/CubicalRipser_3dim): topology part of the scorer; Stucki et al., *Topologically faithful image segmentation via induced matching of persistence barcodes*, ICML 2023.
 
 **Public Kaggle notebooks (starting points)**
-- *Vesuvius Challenge – Surface Detection with nnUNet* (`surface-nnunet-training-inference-with-2xt4`): nnU-Net v2 with the ignore label for the unlabelled voxels.
+- [*Vesuvius Challenge – Surface Detection with nnUNet*](https://www.kaggle.com/code/jirkaborovec/surface-nnunet-training-inference-with-2xt4) by Jirka Borovec (`surface-nnunet-training-inference-with-2xt4`): nnU-Net v2 with the ignore label for the unlabelled voxels.
 - *Vesuvius Challenge – Surface Detection Baseline* (`surface-train-inference-3d-segm-gpu-augment`): MONAI pipeline with GPU augmentations and a `.npy` cache, the origin of our first baseline (LB ≈0.52).
 
 **Architecture and training recipe**
