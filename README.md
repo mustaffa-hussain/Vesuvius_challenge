@@ -53,6 +53,40 @@ put this repo's `code_v2` there or edit the paths at the top of each script.
 The official metric is built from the competition's `topological-metrics-kaggle` resources
 (Kaggle dataset `sohier/vesuvius-metric-resources`), not included here.
 
+## Use of AI tools
+
+**Tool:** Claude Code (Anthropic; Claude models, used in VS Code inside our Docker container). [Add any other tools you used, e.g. ChatGPT or Copilot, with their tasks.]
+
+What we used it for:
+
+- **Code:**
+  - Wrote most of the `code_v2` pipeline: the ResEnc 3D U-Net in plain PyTorch, the losses (BCE + Dice + skeleton recall + far-false-positive), deep supervision with max-pooled targets, EMA, sliding-window inference with flip TTA, post-processing, and the official-metric validation scoring.
+  - Turned the two public Kaggle notebooks into scripts (nnU-Net, MONAI).
+  - Wrote the Kaggle submission notebooks.
+- **Running experiments:**
+  - Launched and monitored GPU training runs: the A/B recipe tests, the 128/192/224 patch-size experiment, the full-data final runs, and the nnU-Net comparison.
+  - Ran threshold and post-processing grid searches and the thinning experiment, and summarised the results.
+- **Debugging:**
+  - Corrupted-checkpoint error on Kaggle.
+  - nnU-Net custom-trainer crash.
+  - MONAI out-of-memory at 320³.
+  - Submission notebook not finding the test folder under Kaggle's new data path.
+- **Architecture and strategy ideas:**
+  - Reviewed our baseline (LB 0.52) and proposed the nnU-Net-style recipe (SGD + poly LR, EMA, deep supervision, larger patch fine-tuning).
+  - Proposed the patch-size and thinning experiments.
+  - Proposed the future-work ideas.
+  - [Our own decisions: …]
+- **Data analysis:** the EDA notebook (volume counts and sizes, scrolls, label statistics, the train/validation split).
+- **Literature:**
+  - No live web searches. Claude suggested the papers in *References* from its own knowledge.
+  - We checked links where possible; the Kaggle notebook links came from us.
+- **Text:**
+  - Drafted the docs (`docs/`), this README, the reproducibility guide and Docker files.
+  - Drafted a first version of the slide deck.
+  - Explained concepts (EMA, Nesterov momentum, deep supervision) while we reviewed the work.
+
+**Our role:** [e.g. chose the problem framing and which experiments to run, decided on full-data training and the final model, ran the Kaggle submissions, reviewed and edited all code and text, built the final presentation.]
+
 ## References and acknowledgements
 
 This work builds on public ideas, papers and code. What we took from each:
